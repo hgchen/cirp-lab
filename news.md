@@ -1,5 +1,15 @@
 # News
 
+## 2026-12-04 | Lukas Moroz discusses fish-tracking competition on Hawaiʻi Public Radio {#2026-12-04-lukas-moroz-fish-tracking}
+CIRP undergraduate researcher [Lukas Moroz](../people/#lukas-moroz) joined *Bytemarks Café* to discuss the [student fish-tracking competition](../service/#ieee-fish-tracking-2026) at the 2026 IEEE Conference on Decision and Control. CIRP is helping organize the competition with Professor Monique Chyba of UH Mānoa’s Department of Mathematics. Teams use underwater video to track individual fish and predict where they will swim next.
+
+[Listen to the Hawaiʻi Public Radio episode](https://www.hawaiipublicradio.org/podcast/bytemarks-cafe/2026-12-04/bytemarks-cafe-november-4-ieee-conference-on-decision-and-control) · [Explore the IEEE student competition](https://cdc2026.ieeecss.org/students/student-competition)
+---
+
+## 2026-12 | Feimei Chen receives an NSF Research Traineeship {#2026-12-feimei-chen-nsf-research-traineeship}
+CIRP doctoral student [Feimei Chen](../people/#feimei-chen) received a traineeship through the [National Science Foundation’s Research Traineeship (NRT) program](https://www.nsf.gov/funding/initiatives/nrt). Feimei will study how novel image sensor can measure contact forces and will help field robots in aquaculture and life sciences.
+---
+
 ## 2026-11-12 | UH Mānoa researchers present work on robot perception and learning at CoRL {#2026-11-12-cirp-and-uh-manoa-at-corl-in-austin}
 The Conference on Robot Learning (CoRL) in Austin selected [3PTv2](https://openreview.net/forum?id=WNZ4Dr57JS), the successor to the [3D-Object Perception Transformer (3PT)](../research/3pt/), for a main-conference poster. CIRP doctoral student [Agastya Kalra](../people/#agastya-kalra) and co-authors, including [Huaijin Chen](../people/#huaijin-chen), developed 3PTv2 for zero-shot pose estimation. It estimates the poses of objects unseen during training with substantially faster inference and higher accuracy.
 

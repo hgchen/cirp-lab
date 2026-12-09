@@ -15,7 +15,7 @@ DIST = Path(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 else RO
 SHELL = Template((ROOT / "index.html").read_text())
 STYLES_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
 NAV = {"": "Home", "research": "Research", "publications": "Publications",
-       "people": "People", "news": "News", "service": "Service & Outreach",
+       "people": "People", "news": "News", "service": "Outreach & Service",
        "gallery": "Gallery", "contact": "Contact"}
 GROUP_LABELS = {"PhD": "PhD students", "Masters": "Master’s students",
                 "Undergrads": "Undergraduates", "Visiting Students": "Visiting students"}
@@ -588,7 +588,7 @@ def home(projects, people, items, pubs):
     <div class="hero-links">{link("research/", "Explore our research")}{link("contact/#prospective-students", "Join the lab")}</div>
     <img class="hero-logo" src="images/cirp-hero.webp" width="176" height="176" alt=""></section>'''
     content += '<section class="section" id="lab-news">' + heading("Lab news", "news/", "All news →")
-    for stamp, title, _, anchor in items[:6]:
+    for stamp, title, _, anchor in items[:10]:
         content += f'<div class="news-row">{news_time(stamp)}{link("news/#" + anchor, title)}</div>'
     content += '</section>'
     content += selected_research(projects, pubs)
@@ -658,10 +658,10 @@ def main():
     ArticleCredits(profiles, "Service").feed(service)
     ArticleCredits(profiles, "Outreach").feed(outreach)
     people_page(people, profiles)
-    jump = '<div class="jump">' + link("#service", "Service") + link("#outreach", "Outreach") + "</div>"
+    jump = '<div class="jump">' + link("#outreach", "Outreach") + link("#service", "Service") + "</div>"
     content = page_head(title) + jump
-    content += '<section id="service">' + heading("Service") + service + "</section>"
     content += '<section id="outreach">' + heading("Outreach") + outreach + "</section>"
+    content += '<section id="service">' + heading("Service") + service + "</section>"
     # Forward bookmarks for the challenge and its two event reports to Research.
     content += """<script>
 function forwardProjectBookmark() {
@@ -673,13 +673,13 @@ function forwardProjectBookmark() {
 forwardProjectBookmark();
 window.addEventListener("hashchange", forwardProjectBookmark);
 </script>"""
-    page("service", title, "Conferences, workshops, student robotics and community projects from CIRP Lab.", content)
+    page("service", title, "Student robotics, community projects, conferences and workshops from CIRP Lab.", content)
 
     retired = DIST / "outreach"
     retired.mkdir(exist_ok=True)
     (retired / "index.html").write_text('''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<link rel="canonical" href="../service/"><title>Service &amp; Outreach · CIRP Lab</title>
+<link rel="canonical" href="../service/"><title>Outreach &amp; Service · CIRP Lab</title>
 <script>location.replace("../service/" + location.search + (location.hash || "#outreach"))</script>
 <meta http-equiv="refresh" content="0;url=../service/#outreach"></head>
 <body><a href="../service/#outreach">View outreach activities</a></body></html>
