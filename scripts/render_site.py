@@ -312,7 +312,12 @@ def research(projects, profiles):
                 if project.get("preview_caption"):
                     media.append(figure("../../" + project["preview"], project["preview_caption"], "project-feature"))
                 if project.get("detail"):
-                    media.append(figure("../../" + folder + project["detail"], project["detail_caption"], "project-feature"))
+                    details = project["detail"].split(" | ")
+                    captions = project["detail_caption"].split(" | ")
+                    if len(details) != len(captions):
+                        raise ValueError(f"{title}: each detail figure needs a caption")
+                    for image, caption in zip(details, captions):
+                        media.append(figure("../../" + folder + image, caption, "project-feature"))
                 else:
                     gallery = []
                     for image in images:

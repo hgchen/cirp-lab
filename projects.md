@@ -47,16 +47,17 @@ topic: Sensor design and prototyping
 name: Snapshot hyperspectral imaging
 selected_work: 2
 question: How can a camera capture a spectrum at every pixel in one exposure?
-cover: doe-otf-map.png
-caption: A diffractive optical element encodes the scene on a monochrome sensor. The diagram shows how the optical measurement and its simulation are used for spectral reconstruction.
+cover: overview.png
+caption: The optical setup (left) produces a distinct pattern for each wavelength from 420 to 660 nm (center). The plots compare reconstructed spectra with reference measurements (right).
 summary: Diffractive optics encode wavelength information in one exposure so we can reconstruct the spectrum at each pixel.
-detail: doe-psf-grid.png
-detail_caption: Reconstructed spectral bands (left) and the corresponding ground-truth bands (right) for the same scene.
+gallery_title: Optical design and spectral reconstruction
+detail: comparison.png | system.png
+detail_caption: How the patterns change with wavelength. The bottom row shows our design. The plots compare the recovered spectrum at one pixel and reconstruction accuracy across camera designs. | We optimize the surface of the diffractive optical element and simulate how it spreads light across the sensor. The reconstruction model learns from pairs of spectra with and without a filter, using the difference between them to distinguish nearby wavelengths.
 lead: Chuanjun Zheng
 pi: Huaijin Chen
 members: Feimei Chen
-short: We design diffractive optical elements for compact, fast, light-efficient hyperspectral cameras that capture spectral information in one exposure.
-description: With an optimized diffractive optical element (DOE), different spectral components produce distinct, spatially varying point spread functions on the detector. We can design the element for narrow spectral responses, measured by their full width at half maximum (FWHM). Narrower responses improve spectral resolution and reduce interference between bands. Using one sensor measurement, we can reconstruct the full spectrum at each pixel.
+short: We design compact cameras that recover the spectrum at each pixel from a single exposure on a monochrome sensor.
+description: A monochrome sensor records how much light reaches each pixel. To tell wavelengths apart, we place a diffractive optical element (DOE) in front of the sensor. Its microscopic surface features spread light from a single point into a pattern that changes shape with wavelength. We design these patterns to be distinct even for nearby wavelengths so that a reconstruction algorithm can separate their contributions to the image.
 ---
 
 ### 3PT and 3PTv2 for Robotic Manipulation
@@ -209,7 +210,7 @@ topic: Evaluating frontier models for imaging applications
 name: ImagingBench
 selected_work: 3
 slug: imagingbench
-website: https://cirplab-fourier.taildc92d1.ts.net/
+website: https://imagingbench.github.io/
 website_label: Learn more on the ImagingBench website
 page_layout: brief
 lead: Ethan Chung
