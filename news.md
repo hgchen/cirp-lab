@@ -17,7 +17,7 @@ CoRL also selected [Telescopes are Optomechanical Robots](https://openreview.net
 ---
 
 ## 2026-10-01 | Riki MacMillan receives the Bubba Cook Award for fish measurement research {#2026-10-01-riki-macmillan-safet-2026}
-CIRP graduate researcher [Riki MacMillan](../people/#riki-macmillan) received the Bubba Cook Award for Emerging Technology at the 2026 Seafood and Fisheries Emerging Technologies (SAFET) Conference in Cebu, Philippines. His September 9 talk, “Scalable Metric Measurement of Marine Life with Low-Cost Commodity Hardware,” described how smartphone cameras can measure marine life. [Huaijin Chen](../people/#huaijin-chen) and UH Mānoa colleague Erik Franklin also participated in the emerging technologies panel.
+CIRP graduate researcher [Riki MacMillan](../people/#riki-macmillan) received the Bubba Cook Award for Emerging Technology at the 2026 Seafood and Fisheries Emerging Technologies (SAFET) Conference in Cebu, Philippines. His September 9 talk, “Scalable Metric Measurement of Marine Life with Low-Cost Commodity Hardware,” described how [MarineMetrics](../research/marinemetrics/) measures fish length with a smartphone. [Huaijin Chen](../people/#huaijin-chen) and UH Mānoa colleague Erik Franklin also participated in the emerging technologies panel.
 
 [SAFET award announcement](https://www.safet.fish/bubba-cook-award-for-emerging-technology-2026/) · [Panel recording](https://www.youtube.com/watch?v=AjQOYXbQYXo) · [Huaijin Chen’s conference recap](https://www.linkedin.com/posts/huaijinchen_safet2026-marineconservation-fisheriesscience-activity-7515553296754069504-KUXt)
 ---
