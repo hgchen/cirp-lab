@@ -336,8 +336,8 @@ def research(projects, profiles):
                     media_title = project.get("gallery_title", "Project media")
                     body += '<section class="section project-media">' + heading(media_title) + "".join(media) + "</section>"
 
-                if project.get("supplement"):
-                    body += (ROOT / project["supplement"]).read_text()
+            if project.get("supplement"):
+                body += (ROOT / project["supplement"]).read_text()
 
             credits = []
             for label, field in [("Project lead", "lead"), ("Principal investigator", "pi"), ("Advisors", "advisors"),

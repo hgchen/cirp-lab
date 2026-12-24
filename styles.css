@@ -167,6 +167,46 @@ figcaption {margin-top:8px;max-width:74ch;color:var(--muted);font-size:var(--typ
 .project-team {display:grid;grid-template-columns:minmax(145px,.27fr) minmax(0,1fr);gap:12px 24px}
 .project-team p {color:var(--body)}
 .project-team p + p {margin-top:12px}
+.marine {max-width:880px}
+.marine h3 {margin-top:24px}
+.marine p {max-width:75ch;margin-top:12px;color:var(--body)}
+.marine-pair,.marine-images {display:grid;gap:clamp(14px,2vw,24px);margin-block:22px;align-items:start}
+.marine-pair {grid-template-columns:minmax(0,1fr) 32%;align-items:center}
+.marine-pair h3:first-child {margin-top:0}
+.marine-pair > figure {justify-self:center}
+.marine-pair .paper-figure a {margin:auto}
+.marine .paper-figure img {width:100%;height:auto}
+.marine-pair .paper-figure img {width:auto;max-height:410px}
+.marine-images {grid-template-columns:repeat(2,minmax(0,1fr))}
+.marine-images .paper-figure a {width:100%}
+#measurement .marine-images {grid-template-columns:repeat(4,minmax(0,1fr))}
+#measurement .marine-images img {aspect-ratio:2;object-fit:cover}
+.marine-species {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}
+.marine .marine-credit {font-size:var(--type-caption);color:var(--muted)}
+.marine section > .paper-figure {margin-block:20px}
+.marine details {margin-top:12px}
+.marine summary {padding:10px 0}
+.marine-chart,.marine table {font-size:var(--type-label);font-variant-numeric:tabular-nums}
+.marine-chart {margin-block:16px}
+.marine-chart dl {display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center}
+.marine-chart dd {display:flex;align-items:center;gap:8px;font-weight:600}
+.marine-chart dd::before {content:"";width:calc(100% * var(--error) / 3);height:12px;background:var(--green)}
+.marine-chart dd:nth-of-type(n+3)::before {background:var(--muted)}
+.marine table {border-collapse:collapse;width:min(100%,660px);margin-top:16px}
+.marine caption {text-align:left;color:var(--muted);font-size:var(--type-caption)}
+.marine th,.marine td {padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.marine :is(th,td):not(:first-child) {text-align:right;padding-left:16px}
+.marine tbody th {font-weight:400}
+@media (max-width:740px) {
+  .marine-pair {grid-template-columns:1fr}
+  .marine-pair .paper-figure {max-width:330px}
+  #measurement .marine-images {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px) {
+  .marine-species {grid-template-columns:1fr}
+  .marine-species .paper-figure {display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}
+  .marine-species figcaption {margin:0}
+}
 .people,.visit {display:grid;gap:26px}
 .project-overview h2,.prose h2 {margin-bottom:14px}
 .project-overview p,.prose p,.person p,.visit-info p,.visit-info address {margin-top:9px;color:var(--body)}

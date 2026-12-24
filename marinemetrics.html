@@ -1,0 +1,159 @@
+<div class="marine">
+  <div class="jump">
+    <a href="#measurement">Measurement</a>
+    <a href="#validation">Accuracy</a>
+    <a href="#species">Species identification</a>
+    <a href="#models">3D models</a>
+    <a href="#data">Dashboard</a>
+    <a href="#fieldwork">Fieldwork and access</a>
+  </div>
+
+  <section class="section" id="measurement">
+    <h2>Measuring fish without a ruler</h2>
+    <p>Fisheries scientists use a fish’s length and species to estimate its weight. Across a survey, those estimates help track changes in biomass. MarineMetrics measures <strong>fork length</strong>, the distance from the tip of the snout to the fork of the tail. The challenge is converting pixels to centimeters without placing a scale next to the fish.</p>
+    <div class="marine-pair">
+      <div>
+        <h3>Two phone cameras</h3>
+        <p>MarineMetrics Stereo takes a pair of photos in one shot. The app uses the spacing between the lenses (15.8 mm on our Pixel 7) and the shift in each point’s position between views to calculate depth.</p>
+        <h3>One phone camera</h3>
+        <p>With MarineMetrics ARCore, the user sweeps the phone around a stationary fish. The camera and motion sensors track how far the phone moves, giving the images a physical scale. Both phone apps can measure up to five fish at once.</p>
+        <h3>Desktop depth camera</h3>
+        <p>MarineMetrics Desktop reads depth directly from a connected camera. It measures fish in a live feed and uses the computer’s graphics processor to reconstruct them in 3D.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/phone-capture.jpg"><img src="../../images/projects/MarineMetrics/phone-capture.jpg" width="1082" height="2402" loading="lazy" alt="MarineMetrics on a phone with a fish in view and a prompt indicating that depth sensing is ready."></a>
+        <figcaption>The phone signals when it can estimate depth.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Finding the snout and tail fork</h3>
+    <p>The apps compare estimates across frames, keep those that agree and flag uncertain measurements for review. A steep tilt or a tail fork that blends into the background can change the result.</p>
+    <div class="marine-images">
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/segmentation.jpg"><img src="../../images/projects/MarineMetrics/segmentation.jpg" width="1200" height="800" loading="lazy" alt="A box around the fish and a green mask tracing its outline."></a>
+        <figcaption>YOLOX locates each fish. MobileSAM traces its outline.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/head-and-tail.jpg"><img src="../../images/projects/MarineMetrics/head-and-tail.jpg" width="900" height="450" loading="lazy" alt="Two tail lobes intersect the orange box on the right, identifying the tail."></a>
+        <figcaption>The two lobes distinguish the tail from the head.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/snout.jpg"><img src="../../images/projects/MarineMetrics/snout.jpg" width="900" height="450" loading="lazy" alt="A green dot on the snout just below the initial gray estimate."></a>
+        <figcaption>The first endpoint moves along the outline to the tip of the snout.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/tail-fork.jpg"><img src="../../images/projects/MarineMetrics/tail-fork.jpg" width="900" height="450" loading="lazy" alt="An orange dot marks the notch between the two tail lobes."></a>
+        <figcaption>The second endpoint sits at the deepest point between the tail tips.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="validation">
+    <h2>How accurate is a phone?</h2>
+    <p>In more than 1,000 captures of five fish in air, the two phone apps averaged <strong>1.6% and 1.7% error</strong>. The three dedicated cameras averaged 1.8% to 2.3%. For a 25 cm fish, a 2% error is 5 mm.</p>
+    <div class="marine-pair">
+      <div>
+        <h3>Average length error in air</h3>
+        <figure class="marine-chart">
+          <dl>
+            <dt>Phone · ARCore</dt><dd style="--error:1.6">1.6%</dd>
+            <dt>Phone · Stereo</dt><dd style="--error:1.7">1.7%</dd>
+            <dt>Depth camera</dt><dd style="--error:1.8">1.8%</dd>
+            <dt>Stereo camera A</dt><dd style="--error:1.9">1.9%</dd>
+            <dt>Stereo camera B</dt><dd style="--error:2.3">2.3%</dd>
+          </dl>
+          <figcaption>Lower values indicate closer agreement with calipers. <a href="https://marinemetrics.pages.dev/#validation">Validation results</a></figcaption>
+        </figure>
+        <p>We tested a Google Pixel 7, an Orbbec Astra 2, a Stereolabs ZED 2i and a Luxonis OAK-D Lite. The fish measured 242–311 mm. At each position, we compared the median of about 12 captures with the mean of two caliper readings.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/robot-arm.jpg"><img src="../../images/projects/MarineMetrics/robot-arm.jpg" width="1400" height="1864" loading="lazy" alt="A Franka robot arm holds a camera above a fish on a laboratory bench."></a>
+        <figcaption>A Franka FR3 positioned each device at repeatable distances of 0.5, 0.7 and 0.9 m. The Astra 2 required at least 0.6 m, so we tested it at the two longer distances.</figcaption>
+      </figure>
+    </div>
+    <p>We tested one unit of each device on five similarly shaped fish, so the small differences may not hold for other devices or species. On one fish, the outline missed translucent fins and placed the endpoint too far back, overestimating length by up to 6.8%.</p>
+    <details>
+      <summary>Compare the cameras at each distance</summary>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/distance.png"><img src="../../images/projects/MarineMetrics/distance.png" width="1413" height="785" loading="lazy" alt="Mean absolute percentage error by device. Phone stereo had the lowest error at 0.7 and 0.9 meters but the highest at 0.5 meters."></a>
+        <figcaption>Phone stereo error rose from 1.0% at 0.7 m and 1.2% at 0.9 m to 2.7% at 0.5 m. We’re investigating the cause at close range.</figcaption>
+      </figure>
+    </details>
+
+    <h3>Correcting for motion and body shape</h3>
+    <p>Separate tests examined three sources of error. The largest improvement came from following the curve of a bent fish.</p>
+    <table>
+      <caption>Average error as a percentage of fish length</caption>
+      <thead><tr><th scope="col">Correction</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Account for motion between exposures</th><td>5.0%</td><td>0.6%</td></tr>
+        <tr><th scope="row">Adjust for a fish tilted off the surface</th><td>3.4%</td><td>1.6%</td></tr>
+        <tr><th scope="row">Measure along a curved body</th><td>10.8%</td><td>1.5%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="species">
+    <h2>Identifying Hawaiian fish</h2>
+    <p>A camera sees the surface of a fish, while its midline lies deeper. Knowing the species could help us correct for differences in body thickness and choose the right length-to-weight relationship.</p>
+    <div class="marine-images marine-species">
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/peacock-grouper.jpg"><img src="../../images/projects/MarineMetrics/peacock-grouper.jpg" width="827" height="642" loading="lazy" alt="A dark peacock grouper with blue spots and pale bands."></a>
+        <figcaption><a href="https://www.inaturalist.org/observations/384065947">Peacock grouper</a><br>Correctly identified.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/spotted-boxfish.jpg"><img src="../../images/projects/MarineMetrics/spotted-boxfish.jpg" width="880" height="683" loading="lazy" alt="A spotted boxfish swimming over a reef."></a>
+        <figcaption><a href="https://www.inaturalist.org/observations/382169242">Spotted boxfish</a><br>Correctly identified.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/forceps-butterflyfish.jpg"><img src="../../images/projects/MarineMetrics/forceps-butterflyfish.jpg" width="636" height="493" loading="lazy" alt="A yellow forceps butterflyfish with a long, narrow snout."></a>
+        <figcaption><a href="https://www.inaturalist.org/observations/384058793">Forceps butterflyfish</a><br>Misidentified as a longnose butterflyfish.</figcaption>
+      </figure>
+    </div>
+    <p class="marine-credit">Photos by cello caruso-turiello via iNaturalist, cropped under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>We tested BioCLIP 2.5 without additional training on 1,396 hand-checked iNaturalist photos covering 491 Hawaiian species. Its first choice was correct 68% of the time, and its top five included the right species 91% of the time. For the 100 most frequently observed species, those figures rose to 86% and 97%.</p>
+  </section>
+
+  <section class="section" id="models">
+    <h2>From a photograph to a 3D fish</h2>
+    <p>The desktop app can reconstruct a fish from one photograph in under a minute on a laptop. It uses overlapping patches of color called Gaussian splats to render the fish from different angles.</p>
+    <div class="marine-images">
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/scaled-model.jpg"><img src="../../images/projects/MarineMetrics/scaled-model.jpg" width="1269" height="1070" loading="lazy" alt="Side and overhead views of a blue fish model with arrows indicating length and width."></a>
+        <figcaption>The measured distance between the snout and tail fork sets the scale in all three dimensions.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/textured-model.jpg"><img src="../../images/projects/MarineMetrics/textured-model.jpg" width="1269" height="1070" loading="lazy" alt="A silvery fish reconstructed in color, seen from the side and from above."></a>
+        <figcaption>The same reconstruction with color, viewed from the side and above.</figcaption>
+      </figure>
+    </div>
+    <p><a href="https://marinemetrics.pages.dev/#viewer">Rotate five example fish in the MarineMetrics 3D viewer ↗</a></p>
+  </section>
+
+  <section class="section" id="data">
+    <h2>Reviewing a survey</h2>
+    <p>Researchers can save measurements offline or upload them to a shared archive. The archive checks incoming files and keeps the original photos, camera positions and motion readings alongside each length estimate. It saves revisions separately so researchers can retrace a measurement.</p>
+    <figure class="paper-figure">
+      <a href="../../images/projects/MarineMetrics/dashboard.jpg"><img src="../../images/projects/MarineMetrics/dashboard.jpg" width="1818" height="926" loading="lazy" alt="MarineMetrics dashboard showing recording sites on a globe and a searchable table of fish lengths, species and measurement warnings."></a>
+      <figcaption>The dashboard links each fish to its recording site, device, app version and quality checks. The screenshot shows test and demonstration records.</figcaption>
+    </figure>
+    <p>Teams can map captures, compare size distributions across species, sites or sessions, and export records as CSV with the associated photos. Each researcher’s role determines which records they can view or share.</p>
+    <details>
+      <summary>See how the apps, archive and validation system work together</summary>
+      <figure class="paper-figure">
+        <a href="../../images/projects/MarineMetrics/system.png"><img src="../../images/projects/MarineMetrics/system.png" width="2198" height="1277" loading="lazy" alt="System diagram showing local measurements, optional cloud storage, desktop analysis and automated validation of updated models on a robot arm."></a>
+        <figcaption>Researchers can revisit stored captures to review species, repeat measurements or reconstruct fish. The robot arm lets the team test updated models under repeatable conditions. Automated processing of queued captures is planned.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section class="section" id="fieldwork">
+    <h2>Fieldwork and access</h2>
+    <p>Underwater testing is underway. Field testers have a recording app for live fish. We’re working with the <a href="https://himb-franklin-lab.github.io/homepage/">Hawaiʻi Ocean FEAST Lab</a> on fisheries and ecology studies and with an aquaculture partner on sea cucumbers.</p>
+    <p>Our next steps include improving outlines of translucent fins, estimating biomass from species and length, and building a public benchmark from archived captures. We also plan to test phones on low-cost remotely operated underwater vehicles.</p>
+    <p>The three apps are research prototypes. Access to the apps and database is restricted. <a href="mailto:rikimacm@hawaii.edu?subject=MarineMetrics">Contact Riki MacMillan about research access</a>.</p>
+    <h3>Support and collaborators</h3>
+    <p>The <a href="../../news/#2026-06-minderoo-foundation-supports-ai-based-fish-measurement">Minderoo Foundation</a> funded this work. UH’s Information Technology Services provided computing time on the NSF-supported Koa cluster. The NVIDIA Academic Grant Program provided an RTX 6000 GPU for training.</p>
+    <p>We thank Erik Franklin, Madeleine Platt and the Hawaiʻi Ocean FEAST Lab for field deployment, our aquaculture partner for the sea cucumber collaboration, and Deacon MacMillan for equipment and help with field and underwater tests.</p>
+  </section>
+</div>

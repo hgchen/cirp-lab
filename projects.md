@@ -129,26 +129,23 @@ advisors: Huaijin Chen
 members: Kai Garcia | Mikhail Shkaralevich | Tyler Mak | Rona Lei Duldulao | Lucas Horsman | Zadon Padello | Wilson Huynh | Erik Bendickson
 ---
 
-### MarineMetrics: Measuring Fish with a Smartphone
+### MarineMetrics: Measuring Fish in 3D
 folder: MarineMetrics
 topic: Marine robotics and perception
 name: MarineMetrics
+page_layout: brief
+supplement: marinemetrics.html
 lead: Riki MacMillan
 advisors_label: Advisor
 advisors: Huaijin Chen
-short: MarineMetrics uses a smartphone to measure fish length without a ruler or reference marker in the photo.
+short: MarineMetrics measures fish length with a smartphone or depth camera. Researchers can check measurements against the original images, compare sizes across sites and scale 3D models to each fish’s length.
 website: https://marinemetrics.pages.dev/
 website_label: Visit MarineMetrics
-resources: [Research poster (PDF)](images/projects/MarineMetrics/marinemetrics-poster.pdf) · [Bubba Cook Award](news/#2026-10-01-riki-macmillan-safet-2026)
+resources: [Research poster (PDF)](images/projects/MarineMetrics/marinemetrics-poster.pdf) · [Interactive 3D models](https://marinemetrics.pages.dev/#viewer) · [Bubba Cook Award](news/#2026-10-01-riki-macmillan-safet-2026)
 catalog_preview: images/previews/marinemetrics.jpg
 preview_fit: cover
 cover: stereo-views.jpg
-caption: MarineMetrics matches the snout and tail fork across the phone’s wide and ultrawide views to calculate the distance between them in 3D.
-description: Fisheries researchers can estimate a fish’s weight from its fork length, the distance from the tip of the snout to the fork of the tail. MarineMetrics measures that distance in a single shot using two rear cameras. On a phone with one camera, the user moves the phone around a stationary fish, and the phone’s motion sensors provide the scale.
-approach: We used a robot arm to position a Google Pixel 7 and three dedicated cameras 0.5 to 0.9 meters above five fish. We compared each estimate with the length measured by hand using calipers. In this lab test, the two phone methods averaged about 1.6% error, compared with 1.8% to 2.3% for the dedicated stereo and depth cameras.
-gallery_title: Finding the endpoints
-gallery_caption_snout: The green dot marks the tip of the snout on the fish’s outline.
-gallery_caption_tail_fork: The orange dot marks the deepest point between the two lobes of the tail.
+caption: The phone’s wide and ultrawide cameras see the same fish from slightly different angles. Matching the snout (green) and tail fork (orange) across the two views gives the distance between them in 3D.
 ---
 
 ### FishEye: Robust 3D Fish Measurement from Single Image or Video
